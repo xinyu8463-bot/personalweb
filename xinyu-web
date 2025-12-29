@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>護理之路 - 澳洲職涯與台灣護研所規劃</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-dusty-rose: #c48b8b; /* 藕粉色 */
+            --primary-coffee: #8c7365; /* 暖咖啡色 */
+            --light-coffee: #bda89b; /* 淺咖 */
+            --bg-beige: #f9f6f4; /* 米杏背景 */
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at top right, #fcf4f4, #f5f0ed, #f9f6f4);
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+            color: #54494b;
+        }
+
+        header {
+            background: rgba(196, 139, 139, 0.95); /* Dusty Rose header */
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-btn {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-active {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: #fdf2f2;
+            border-radius: 10px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 40px -10px rgba(140, 115, 101, 0.12);
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-link:hover {
+            background: white;
+            padding-left: 1.5rem;
+            color: var(--primary-coffee);
+        }
+
+        .sidebar-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 0;
+            background: var(--primary-coffee);
+            transition: height 0.3s ease;
+        }
+
+        .sidebar-link:hover::before {
+            height: 70%;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-border {
+            border-left: 6px solid var(--primary-coffee);
+            background: linear-gradient(135deg, #ffffff 0%, #f9f6f4 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pathway-card {
+            border-left: 2px solid #e2c2c2;
+            padding-left: 2rem;
+            position: relative;
+            transition: border-color 0.3s ease;
+        }
+
+        .pathway-card:hover {
+            border-left-color: var(--primary-coffee);
+        }
+
+        .pathway-card::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: white;
+            border: 3px solid var(--primary-dusty-rose);
+            box-shadow: 0 0 0 4px white;
+            transition: all 0.3s ease;
+        }
+
+        .pathway-card:hover::before {
+            background-color: var(--primary-coffee);
+            border-color: var(--primary-coffee);
+            transform: scale(1.2);
+        }
+
+        .btn-gradient-coffee {
+            background: linear-gradient(135deg, #8c7365 0%, #6d584d 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient-coffee:hover {
+            box-shadow: 0 10px 20px -5px rgba(140, 115, 101, 0.4);
+            transform: translateY(-2px);
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .animate-heartbeat {
+            animation: pulse-soft 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <header class="text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col lg:flex-row justify-between items-center">
+            <div class="flex items-center space-x-4 mb-4 lg:mb-0 group cursor-default">
+                <div class="bg-white/20 p-2 rounded-xl border border-white/30">
+                    <i class="fas fa-heartbeat text-3xl text-rose-100 animate-heartbeat"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">護理之路</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-white/80">Taiwan to Australia Dual Path</p>
+                </div>
+            </div>
+            <nav class="flex flex-wrap justify-center space-x-1 bg-black/5 p-1 rounded-xl border border-white/10">
+                <button onclick="showPage('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white transition nav-active">首頁</button>
+                <button onclick="showPage('personality')" id="nav-personality" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white transition">特質分析</button>
+                <button onclick="showPage('english')" id="nav-english" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white transition">英文訓練</button>
+                <button onclick="showPage('career')" id="nav-career" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white transition">職涯與碩士</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col lg:flex-row gap-10">
+        
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-72 flex-shrink-0">
+            <div class="glass-card rounded-2xl overflow-hidden sticky top-28 border border-white">
+                <div class="bg-stone-50 px-6 py-4 border-b border-stone-100">
+                    <h3 class="font-bold text-stone-700 flex items-center text-sm">
+                        <span class="w-1.5 h-4 bg-stone-400 rounded-full mr-2"></span>
+                        快速導航
+                    </h3>
+                </div>
+                <div class="flex flex-col py-2 text-sm">
+                    <button onclick="showPage('personality')" class="sidebar-link px-6 py-3 text-stone-600 flex items-center transition">
+                        <div class="w-8 h-8 rounded-lg bg-rose-50 flex items-center justify-center mr-3 text-rose-400">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        核心特質
+                    </button>
+                    <a href="https://pmm.zct.com.tw/seat/" target="_blank" class="sidebar-link px-6 py-3 text-stone-600 flex items-center transition">
+                        <div class="w-8 h-8 rounded-lg bg-stone-100 flex items-center justify-center mr-3 text-stone-600">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        油漆式英文
+                    </a>
+                    <a href="https://simplenursing.com/youtube-joinforfreev2/?utm_content=YT_link_1&utm_source=youtube.com&utm_medium=referra" target="_blank" class="sidebar-link px-6 py-3 text-stone-600 flex items-center transition">
+                        <div class="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center mr-3 text-red-400">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        Simple Nursing
+                    </a>
+                    <div class="mx-6 my-2 border-t border-stone-100"></div>
+                    <button onclick="showPage('career')" class="sidebar-link px-6 py-3 text-stone-600 flex items-center transition font-bold">
+                        <div class="w-8 h-8 rounded-lg bg-stone-200 flex items-center justify-center mr-3 text-stone-700">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        119年碩士計畫
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow glass-card rounded-3xl p-8 md:p-12 min-h-[700px] border border-white">
+            
+            <!-- Page: Home -->
+            <div id="home" class="page-content active">
+                <div class="profile-border p-8 md:p-10 rounded-3xl shadow-sm mb-12">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="relative">
+                            <div class="w-28 h-28 bg-gradient-to-tr from-rose-300 to-rose-400 rounded-3xl flex items-center justify-center text-white shadow-xl rotate-3 transform transition hover:rotate-0">
+                                <i class="fas fa-user-graduate text-5xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <span class="px-3 py-1 bg-stone-500/10 text-stone-600 text-[10px] font-black uppercase tracking-widest rounded-full">Nursing Portfolio</span>
+                            <h2 class="text-4xl font-black text-stone-800 mt-2">張芯瑀</h2>
+                            <p class="text-lg text-stone-500 font-medium mt-1">護理研究所目標生 & 澳洲註冊護理師 (RN)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-1 gap-10 mb-12">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold text-stone-800 flex items-center space-x-2">
+                            <i class="fas fa-bullseye text-rose-400"></i>
+                            <span>核心戰略目標</span>
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white border border-stone-50 p-8 rounded-3xl shadow-sm hover:shadow-md transition border-l-8 border-l-stone-400">
+                                <p class="text-sm font-black text-stone-500 uppercase tracking-widest mb-2">國內深造 (民國 119 年起)</p>
+                                <p class="text-stone-600 text-lg font-medium leading-relaxed">累積扎實臨床實力，準確切入護研所研究領域，提升專業深度。</p>
+                            </div>
+                            <div class="bg-white border border-rose-50 p-8 rounded-3xl shadow-sm hover:shadow-md transition border-l-8 border-l-rose-300">
+                                <p class="text-sm font-black text-rose-400 uppercase tracking-widest mb-2">國際接軌 Global</p>
+                                <p class="text-stone-600 text-lg font-medium leading-relaxed">精進英文溝通與檢定，預備前往澳洲執行 RN 職涯路徑。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-10 bg-stone-800 rounded-[2.5rem] text-center text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-rose-400/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+                    <h3 class="text-2xl font-serif italic mb-4">"Advanced Nursing, Global Practice."</h3>
+                    <p class="text-stone-400 text-sm max-w-md mx-auto leading-relaxed">每一天的臨床積累，皆是在為民國 119 年以後的碩士深造預留能量。</p>
+                    <div class="flex flex-wrap justify-center gap-4 mt-8">
+                        <button onclick="showPage('personality')" class="px-8 py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl font-bold transition text-white/90">核心特質</button>
+                        <button onclick="showPage('career')" class="btn-gradient-coffee px-8 py-3 rounded-xl font-bold text-white shadow-xl text-sm">碩士計畫 <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Personality Analysis -->
+            <div id="personality" class="page-content">
+                <div class="flex items-center justify-between mb-8 border-b border-rose-100 pb-6">
+                    <h2 class="text-3xl font-black text-stone-800">核心特質分析</h2>
+                    <i class="fas fa-id-card-alt text-4xl text-rose-100"></i>
+                </div>
+
+                <div class="bg-stone-50/80 p-8 md:p-12 rounded-[2rem] border border-stone-100 shadow-sm mb-10">
+                    <div class="flex items-center space-x-4 mb-6 text-stone-600">
+                        <i class="fas fa-lightbulb text-3xl"></i>
+                        <h3 class="text-2xl font-bold">專業優勢整合</h3>
+                    </div>
+                    <p class="text-stone-700 text-xl leading-relaxed mb-8">
+                        具備護理專業中珍貴的<strong>「外向性」與「高社交能量」</strong>，能迅速建立溫暖且具信任感的醫病聯繫。
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                            <h4 class="font-bold text-stone-800 mb-3 flex items-center">
+                                <span class="w-1.5 h-1.5 bg-rose-400 rounded-full mr-2"></span>同理觀察力
+                            </h4>
+                            <p class="text-stone-600 text-sm">結合敏銳直覺，細膩察覺病患需求與情緒波動。</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                            <h4 class="font-bold text-stone-800 mb-3 flex items-center">
+                                <span class="w-1.5 h-1.5 bg-rose-400 rounded-full mr-2"></span>穩定適應力
+                            </h4>
+                            <p class="text-stone-600 text-sm">在高壓環境中能快速調整步調，維持冷靜高效的處置品質。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-rose-50/50 p-6 rounded-2xl text-center border border-rose-100">
+                        <i class="fas fa-users text-2xl text-rose-400 mb-4"></i>
+                        <h5 class="font-bold mb-2 text-stone-700">社交引領</h5>
+                        <p class="text-xs text-stone-500">團隊合作中的潤滑劑，擅長跨部門協作。</p>
+                    </div>
+                    <div class="bg-stone-100/50 p-6 rounded-2xl text-center border border-stone-200">
+                        <i class="fas fa-comments text-2xl text-stone-500 mb-4"></i>
+                        <h5 class="font-bold mb-2 text-stone-700">高效溝通</h5>
+                        <p class="text-xs text-stone-500">將醫療資訊轉化為易懂、溫暖的語言。</p>
+                    </div>
+                    <div class="bg-rose-50/50 p-6 rounded-2xl text-center border border-rose-100">
+                        <i class="fas fa-shield-alt text-2xl text-rose-400 mb-4"></i>
+                        <h5 class="font-bold mb-2 text-stone-700">心理韌性</h5>
+                        <p class="text-xs text-stone-500">在挑戰中快速復原，轉化為成長動能。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: English System -->
+            <div id="english" class="page-content">
+                <div class="flex items-center justify-between mb-8 border-b border-rose-100 pb-6">
+                    <h2 class="text-3xl font-black text-stone-800">英文學習與專業資源</h2>
+                    <i class="fas fa-language text-4xl text-rose-100"></i>
+                </div>
+                <div class="bg-stone-100/50 p-6 rounded-2xl border border-stone-200 flex items-start mb-10">
+                    <div class="bg-stone-500 text-white p-2 rounded-xl mr-4 shadow-sm">
+                        <i class="fas fa-bell text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-stone-800">長期語言目標</h4>
+                        <p class="text-sm text-stone-700/80 mt-1">目前有充分時間準備，建議持續精進醫護英文，並在報考前考取 IELTS 或 OET 成績。</p>
+                    </div>
+                </div>
+                <div class="mb-12">
+                    <h3 class="text-xl font-bold text-stone-800 mb-6">英文精進路徑</h3>
+                    <div class="overflow-hidden rounded-2xl border border-stone-100 shadow-sm">
+                        <table class="w-full text-left">
+                            <thead class="bg-stone-50 text-stone-800 text-xs font-black tracking-widest uppercase">
+                                <tr><th class="px-6 py-4">階段</th><th class="px-6 py-4">目標</th><th class="px-6 py-4">具體行動</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-100 text-stone-600">
+                                <tr><td class="px-6 py-5 font-bold text-stone-600">在學期</td><td class="px-6 py-5 italic text-sm">基礎奠定</td><td class="px-6 py-5 text-sm">建立醫療字彙量與聽力習慣。</td></tr>
+                                <tr><td class="px-6 py-5 font-bold text-stone-600">臨床期</td><td class="px-6 py-5 italic text-sm">實務術語</td><td class="px-6 py-5 text-sm">結合臨床處置與專業英文。</td></tr>
+                                <tr><td class="px-6 py-5 font-bold text-stone-600">衝刺期</td><td class="px-6 py-5 italic text-sm">檢定達成</td><td class="px-6 py-5 text-sm">達成澳洲執業所需的語言門檻。</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Career -->
+            <div id="career" class="page-content">
+                <div class="flex items-center justify-between mb-8 border-b border-rose-100 pb-6">
+                    <h2 class="text-3xl font-black text-stone-800">職涯規劃與碩士深造</h2>
+                    <i class="fas fa-map-marked-alt text-4xl text-rose-100"></i>
+                </div>
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold text-stone-800 mb-8">民國 119 年護研所攻略</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                            <h4 class="font-bold text-stone-800 mb-3 text-stone-600">報考條件</h4>
+                            <p class="text-xs text-stone-500">• 具護理師證照<br>• 臨床經驗 3-5 年<br>• 主管推薦函</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm">
+                            <h4 class="font-bold text-stone-800 mb-3 text-rose-400">考核重點</h4>
+                            <p class="text-xs text-stone-500">• 研究計畫書<br>• 進階生理學<br>• 面試實務動機</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                            <h4 class="font-bold text-stone-800 mb-3 text-stone-600">時程安排</h4>
+                            <p class="text-xs text-stone-500">• 118年 撰寫計畫<br>• 119年 正式報考<br>• 121年 取得學位</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-stone-800 p-8 rounded-[2rem] shadow-2xl">
+                    <h3 class="text-xl font-bold mb-6 text-stone-300">未來研究方向預測</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                            <p class="text-white font-bold mb-1 text-sm">臨床品質提升</p>
+                            <p class="text-[11px] text-stone-200">分析急診室處置流程對病患預後的長期影響。</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                            <p class="text-white font-bold mb-1 text-sm">專業人才培育</p>
+                            <p class="text-[11px] text-stone-200">探討資深護理人員對新進同仁的臨床輔導模式。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-stone-400 py-12 border-t border-rose-100 bg-white/50">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-rose-300 mb-2">Portfolio by Chang Hsin-Yu</p>
+            <p class="text-xs">© 2025 張芯瑀的護理夢想路徑圖 | 全球職涯規劃</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('nav-active'));
+            document.getElementById('nav-' + pageId).classList.add('nav-active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
